@@ -1,0 +1,509 @@
+{
+	"name": "crossbase",
+	"publisher": "crossbase",
+	"displayName": "Crossbase",
+	"description": "One client for all your data sources in VS Code. Browse schemas, run SQL, edit data, and build charts for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse.",
+	"version": "1.0.0",
+	"icon": "res/icon.png",
+	"galleryBanner": {
+		"color": "#18181B",
+		"theme": "dark"
+	},
+	"license": "SEE LICENSE IN LICENSE",
+	"pricing": "Free",
+	"type": "module",
+	"homepage": "https://crossbase.app",
+	"repository": "https://github.com/crossbaseapp/public",
+	"bugs": "https://github.com/crossbaseapp/public/issues",
+	"qna": "https://github.com/crossbaseapp/public/issues",
+	"engines": {
+		"vscode": "^1.103.0"
+	},
+	"categories": [
+		"Data Science",
+		"Visualization",
+		"Other"
+	],
+	"keywords": [
+		"database",
+		"sql",
+		"postgresql",
+		"postgres",
+		"mysql",
+		"mariadb",
+		"mssql",
+		"sql server",
+		"sqlite",
+		"clickhouse",
+		"client",
+		"query",
+		"chart",
+		"visualization",
+		"data viewer",
+		"table editor"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": false,
+			"description": "Crossbase requires a trusted workspace to read workspace connection configurations and access local database files."
+		}
+	},
+	"activationEvents": [
+		"onLanguage:sql",
+		"onView:crossbase"
+	],
+	"l10n": "./res/strings/l10n",
+	"main": "./extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "crossbase.connections.new",
+				"title": "%New Connection%",
+				"icon": "$(add)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.edit",
+				"title": "%Edit Connection%",
+				"icon": "$(edit)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.delete",
+				"title": "%Delete Connection%",
+				"icon": "$(trash)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.selectTop100",
+				"title": "%Select Top 100%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.newQuery",
+				"title": "%New Query%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.copyName",
+				"title": "%Copy Name%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.refresh",
+				"title": "%Refresh%",
+				"icon": "$(refresh)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.groups.new",
+				"title": "%New Group%",
+				"icon": "$(new-folder)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.groups.edit",
+				"title": "%Edit Group%",
+				"icon": "$(edit)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.groups.delete",
+				"title": "%Delete Group%",
+				"icon": "$(trash)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.connect",
+				"title": "%Connect%",
+				"icon": "$(edit)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.disconnect",
+				"title": "%Disconnect%",
+				"icon": "$(edit)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.statusBarAction",
+				"title": "%Connection Actions%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.run",
+				"title": "%Execute with Crossbase%",
+				"icon": "$(debug-start)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.runCurrent",
+				"title": "%Execute Current Statement with Crossbase%",
+				"icon": "$(debug-start)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.editor.cancel",
+				"title": "%Cancel Execution with Crossbase%",
+				"icon": "$(debug-stop)",
+				"category": "Crossbase",
+				"enablement": "!crossbase.isQueryCanceling"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "crossbase.editor.run",
+				"key": "ctrl+enter",
+				"mac": "cmd+enter",
+				"when": "editorTextFocus && editorLangId == sql"
+			},
+			{
+				"command": "crossbase.editor.runCurrent",
+				"args": {
+					"mode": "current_statement"
+				},
+				"key": "shift+ctrl+enter",
+				"mac": "shift+cmd+enter",
+				"when": "editorTextFocus && editorLangId == sql"
+			}
+		],
+		"views": {
+			"crossbase": [
+				{
+					"id": "crossbase.connections",
+					"name": "%Connections%",
+					"icon": "res/crossbase.svg",
+					"contextualTitle": "Connections"
+				}
+			],
+			"crossbaseOutput": [
+				{
+					"id": "crossbase.output",
+					"type": "webview",
+					"name": "%Crossbase%",
+					"icon": "res/crossbase.svg"
+				}
+			]
+		},
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "crossbase",
+					"title": "%Crossbase%",
+					"icon": "res/crossbase.svg"
+				}
+			],
+			"panel": [
+				{
+					"id": "crossbaseOutput",
+					"icon": "res/crossbase.svg",
+					"title": "%Crossbase%"
+				}
+			]
+		},
+		"menus": {
+			"view/title": [
+				{
+					"command": "crossbase.connections.new",
+					"when": "view == crossbase.connections",
+					"group": "navigation@1"
+				},
+				{
+					"command": "crossbase.groups.new",
+					"when": "view == crossbase.connections",
+					"group": "navigation@2"
+				},
+				{
+					"command": "crossbase.connections.refresh",
+					"when": "view == crossbase.connections",
+					"group": "navigation@3"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "crossbase.connections.edit",
+					"when": "view == crossbase.connections && viewItem =~ /^connection(:|$)/",
+					"group": "inline@1"
+				},
+				{
+					"command": "crossbase.connections.new",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "inline@1"
+				},
+				{
+					"command": "crossbase.groups.new",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "inline@2"
+				},
+				{
+					"command": "crossbase.groups.edit",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "inline@3"
+				},
+				{
+					"command": "crossbase.connections.refresh",
+					"when": "view == crossbase.connections && viewItem != group",
+					"group": "inline@2"
+				},
+				{
+					"command": "crossbase.connections.edit",
+					"when": "view == crossbase.connections && viewItem =~ /^connection(:|$)/",
+					"group": "1_modification@1"
+				},
+				{
+					"command": "crossbase.connections.delete",
+					"when": "view == crossbase.connections && viewItem =~ /^connection(:|$)/",
+					"group": "1_modification@2"
+				},
+				{
+					"command": "crossbase.connections.new",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "1_modification@1"
+				},
+				{
+					"command": "crossbase.groups.new",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "1_modification@2"
+				},
+				{
+					"command": "crossbase.groups.edit",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "1_modification@3"
+				},
+				{
+					"command": "crossbase.groups.delete",
+					"when": "view == crossbase.connections && viewItem == group",
+					"group": "1_modification@4"
+				},
+				{
+					"command": "crossbase.connections.selectTop100",
+					"when": "view == crossbase.connections && viewItem =~ /^object:(table|view|materializedView|dictionary)$/",
+					"group": "0_query@1"
+				},
+				{
+					"command": "crossbase.connections.newQuery",
+					"when": "view == crossbase.connections && viewItem =~ /^(connection:sql|object:(database|schema|table|view|materializedView|dictionary))$/",
+					"group": "0_query@2"
+				},
+				{
+					"command": "crossbase.connections.copyName",
+					"when": "view == crossbase.connections && viewItem =~ /^object:/",
+					"group": "0_copy@1"
+				}
+			],
+			"commandPalette": [
+				{
+					"command": "crossbase.connections.edit",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.delete",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.selectTop100",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.newQuery",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.copyName",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.refresh",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.groups.edit",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.groups.delete",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.editor.statusBarAction",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.editor.connect",
+					"when": "editorLangId == sql"
+				},
+				{
+					"command": "crossbase.editor.disconnect",
+					"when": "editorLangId == sql"
+				},
+				{
+					"command": "crossbase.editor.run",
+					"when": "editorLangId == sql"
+				},
+				{
+					"command": "crossbase.editor.runCurrent",
+					"when": "editorLangId == sql"
+				},
+				{
+					"command": "crossbase.editor.cancel",
+					"when": "editorLangId == sql && crossbase.isQueryRunning && !crossbase.isQueryCanceling"
+				}
+			],
+			"editor/title": [
+				{
+					"command": "crossbase.editor.run",
+					"when": "resourceLangId == sql && !crossbase.isQueryRunning",
+					"group": "navigation"
+				},
+				{
+					"command": "crossbase.editor.cancel",
+					"when": "resourceLangId == sql && crossbase.isQueryRunning",
+					"group": "navigation"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Crossbase",
+			"properties": {
+				"crossbase.groups": {
+					"type": "array",
+					"scope": "resource",
+					"default": [],
+					"description": "List of group definitions.",
+					"items": {
+						"type": "object",
+						"required": [
+							"path"
+						],
+						"properties": {
+							"path": {
+								"type": "string",
+								"description": "Group path (e.g. /dev/feature1)."
+							},
+							"color": {
+								"type": "string",
+								"enum": [
+									"",
+									"red",
+									"orange",
+									"yellow",
+									"green",
+									"blue",
+									"purple"
+								],
+								"enumDescriptions": [
+									"Default monochrome folder color.",
+									"Red",
+									"Orange",
+									"Yellow",
+									"Green",
+									"Blue",
+									"Purple"
+								],
+								"default": "",
+								"description": "Group folder color (or empty for default)."
+							},
+							"sort": {
+								"type": "array",
+								"description": "Sort keys / path defining group order.",
+								"items": {
+									"type": "string"
+								},
+								"default": []
+							}
+						}
+					}
+				},
+				"crossbase.connections": {
+					"type": "array",
+					"scope": "resource",
+					"default": [],
+					"description": "List of connections.",
+					"items": {
+						"type": "object",
+						"required": [
+							"id",
+							"name",
+							"provider",
+							"options"
+						],
+						"properties": {
+							"id": {
+								"type": "string",
+								"description": "Unique connection identifier (UUID)."
+							},
+							"name": {
+								"type": "string",
+								"description": "Connection display name."
+							},
+							"group": {
+								"type": "string",
+								"description": "Group path (e.g. /dev/feature1)."
+							},
+							"color": {
+								"type": "string",
+								"enum": [
+									"",
+									"red",
+									"orange",
+									"yellow",
+									"green",
+									"blue",
+									"purple"
+								],
+								"enumDescriptions": [
+									"Inherit from parent group (or default).",
+									"Red",
+									"Orange",
+									"Yellow",
+									"Green",
+									"Blue",
+									"Purple"
+								],
+								"default": "",
+								"description": "Connection color (or empty to inherit from parent group)."
+							},
+							"mode": {
+								"type": "string",
+								"enum": [
+									"readWrite",
+									"readOnly"
+								],
+								"enumDescriptions": [
+									"Allow read and write statements and Data Viewer edits (default).",
+									"Restrict connection to read-only queries and disable Data Viewer edits."
+								],
+								"default": "readWrite",
+								"description": "Connection execution mode (readWrite or readOnly)."
+							},
+							"provider": {
+								"type": "string",
+								"description": "Provider identifier (e.g. mysql, postgres)."
+							},
+							"flavor": {
+								"type": "string",
+								"description": "Optional provider flavor identifier."
+							},
+							"saveSecrets": {
+								"type": "object",
+								"description": "Per-field secret storage mode (secretStorage or session).",
+								"additionalProperties": {
+									"type": "string",
+									"enum": [
+										"secretStorage",
+										"session"
+									]
+								}
+							},
+							"options": {
+								"type": "object",
+								"description": "Provider-specific connection options.",
+								"additionalProperties": true
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
