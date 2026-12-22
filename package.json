@@ -3,7 +3,8 @@
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
 	"description": "One client for all your data sources in VS Code. Browse schemas, run SQL, edit data, and build charts for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse.",
-	"version": "1.0.0",
+	"version": "0.1.0",
+	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
 		"color": "#18181B",
