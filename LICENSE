@@ -1,0 +1,88 @@
+# Crossbase End-User License Agreement (EULA)
+
+Copyright (c) 2026 Crossbase. All rights reserved.
+Last Updated: December 22, 2026
+
+This End-User License Agreement ("Agreement") governs your use of the Crossbase software ("Crossbase"). Crossbase is proprietary and protected by copyright and other intellectual property laws. By downloading, installing, copying, or otherwise using Crossbase, you accept and agree to be bound by the terms of this Agreement. If you do not agree to these terms, you may not download, install, copy, or use Crossbase.
+
+## 1. License Grant (Free Tier)
+
+Subject to your compliance with this Agreement, Crossbase grants you a limited, non-exclusive, non-transferable, revocable license to download, install, and use Crossbase free of charge for:
+
+- **Non-commercial use:** Personal projects, education, academic research, or open-source development; or
+- **Small commercial use:** Commercial work performed by an individual (sole proprietor / freelancer) or an organization/company with **BOTH** up to three (3) total personnel (including employees and contractors) **AND** less than $200,000 USD in annual gross revenue and total funding raised (including affiliates and parent entities).
+
+For the avoidance of doubt, the Free Tier does not apply to any individual using Crossbase in the course of employment with, or while providing contracting or consulting services to, any organization that exceeds the thresholds above.
+
+## 2. Commercial License & Early Access
+
+### a. Commercial Thresholds
+Any individual, organization, or company using Crossbase for commercial work that exceeds either threshold in Section 1 (more than 3 total personnel **OR** $200,000 USD or more in annual gross revenue or total funding raised)—as well as any individual using Crossbase in the course of employment, contracting, or consulting for such an organization—must purchase a valid commercial license for each user.
+
+### b. Public Preview / Early Access
+During any designated Public Preview or Early Access period prior to the general availability of commercial billing, individuals and organizations of any size may use Crossbase free of charge for evaluation and commercial work. Crossbase will provide at least thirty (30) days' prior notice via release notes, https://crossbase.app, and/or in-extension notification before commercial licensing requirements take effect for such users.
+
+For commercial licensing inquiries, contact hello@crossbase.app.
+
+## 3. Restrictions
+
+Except as expressly permitted by this Agreement or applicable law, you may not:
+
+- Redistribute, resell, rent, lease, lend, transfer, or sublicense Crossbase, in whole or in part;
+- Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code of Crossbase;
+- Modify, adapt, or create derivative works based on Crossbase; or
+- Remove or alter any copyright, trademark, or proprietary notices.
+
+The restrictions in this Section 3 apply solely to the proprietary portions of Crossbase and do not limit your rights with respect to Open-Source Components described in Section 4.
+
+## 4. Open-Source Components
+
+Crossbase incorporates third-party open-source software components ("Open-Source Components"). These Open-Source Components are governed by their respective open-source licenses, not this Agreement. Crossbase does not claim ownership of any Open-Source Components, which remain the property of their respective copyright holders. A complete list of Open-Source Components, their licenses, and copyright attributions is available in the `THIRD-PARTY-NOTICES.txt` file distributed with Crossbase or at https://crossbase.app/licenses.
+
+## 5. Intellectual Property, User Content & Feedback
+
+### a. Ownership
+Crossbase is licensed, not sold. Excluding Open-Source Components, all right, title, and interest in and to Crossbase, including all worldwide copyrights, trade secrets, and other intellectual property rights, remain the exclusive property of Crossbase. All rights not expressly granted to you in this Agreement are reserved.
+
+### b. User Content
+All queries, scripts, configurations, and data created, processed, or accessed by you using Crossbase remain your exclusive property. Crossbase claims no ownership rights over your content.
+
+### c. Feedback
+If you voluntarily submit feedback, suggestions, ideas, or bug reports regarding Crossbase ("Feedback"), you grant Crossbase a free, irrevocable, perpetual, worldwide right and license to use, modify, incorporate, and distribute such Feedback without obligation or compensation to you.
+
+## 6. Privacy & Telemetry
+
+Crossbase runs locally on your machine and does not collect or transmit telemetry, queries, or connection data to Crossbase servers. For more information, see https://crossbase.app/privacy.
+
+## 7. Updates, Modifications, and Discontinuance
+
+Crossbase may, at its discretion, provide updates, patches, or new versions of the software. Continued use of Crossbase may require installing such updates. Crossbase reserves the right at any time to modify, suspend, or discontinue, temporarily or permanently, Crossbase (or any part thereof) with or without notice, without liability to you or any third party.
+
+## 8. Disclaimer of Warranty
+
+CROSSBASE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. CROSSBASE DOES NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE, UNINTERRUPTED, OR MEET YOUR REQUIREMENTS. YOUR USE OF CROSSBASE IS AT YOUR SOLE RISK.
+
+## 9. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL CROSSBASE OR ITS AUTHORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOSS OF PROFITS, DATA, GOODWILL, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR IN CONNECTION WITH CROSSBASE OR THE USE OR INABILITY TO USE CROSSBASE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+IN NO EVENT SHALL CROSSBASE'S AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE AMOUNT PAID BY YOU FOR CROSSBASE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR FIFTY U.S. DOLLARS ($50 USD) IF YOU USE THE FREE TIER.
+
+## 10. Termination
+
+This Agreement terminates automatically without notice if you fail to comply with any of its terms. Upon termination, you must immediately cease all use of Crossbase and uninstall or destroy all copies in your possession or control. Sections 4, 5, 8, 9, and 11 shall survive termination.
+
+## 11. Miscellaneous
+
+### a. Entire Agreement
+This Agreement constitutes the entire agreement between you and Crossbase regarding the subject matter hereof and supersedes all prior or contemporaneous understandings, except to the extent superseded by a separate written commercial agreement between you and Crossbase.
+
+### b. Amendments
+Crossbase may update this Agreement from time to time. Updated terms will be published with new releases or at https://crossbase.app/eula and apply to new releases and updates of Crossbase. Your continued use of a new release or update following publication constitutes your acceptance of the revised Agreement. In the event of any conflict, a separate written commercial agreement between you and Crossbase takes precedence over this Agreement.
+
+### c. Severability
+If any provision of this Agreement is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.
+
+## 12. Contact
+
+For licensing, support, or legal inquiries, contact: hello@crossbase.app
