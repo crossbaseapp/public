@@ -5,6 +5,14 @@ All notable user-facing changes to Crossbase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.0 - 2026-12-23
+
+### Added
+
+- **Connection Discovery**: Added `Discover Connections` to scan open workspace folders (`.env` files, Docker Compose, popular framework configs, and local SQLite databases) and prefill the Connection Editor from a QuickPick list.
+- **Connection Explorer Empty State**: Added a welcome placeholder with a `New Connection` button when no connections or groups are configured.
+- **Connection Group Storage Scope Editing**: Allowed changing a connection group's `Save To` storage scope (`Local`, `Workspace`, `Folder`, or `User (Global)`) directly in the Connection Group Editor without moving child groups or connections, with dynamic multi-scope and precedence warnings.
+
 ## 0.1.0 - 2026-12-22
 
 ### Added

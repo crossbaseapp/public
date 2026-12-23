@@ -3,7 +3,7 @@
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
 	"description": "One client for all your data sources in VS Code. Browse schemas, run SQL, edit data, and build charts for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse.",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
@@ -61,6 +61,12 @@
 				"command": "crossbase.connections.new",
 				"title": "%New Connection%",
 				"icon": "$(add)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.discover",
+				"title": "%Discover Connections%",
+				"icon": "$(compass)",
 				"category": "Crossbase"
 			},
 			{
@@ -186,6 +192,12 @@
 				}
 			]
 		},
+		"viewsWelcome": [
+			{
+				"view": "crossbase.connections",
+				"contents": "%Connections Welcome%"
+			}
+		],
 		"viewsContainers": {
 			"activitybar": [
 				{
@@ -215,9 +227,14 @@
 					"group": "navigation@2"
 				},
 				{
-					"command": "crossbase.connections.refresh",
+					"command": "crossbase.connections.discover",
 					"when": "view == crossbase.connections",
 					"group": "navigation@3"
+				},
+				{
+					"command": "crossbase.connections.refresh",
+					"when": "view == crossbase.connections",
+					"group": "navigation@4"
 				}
 			],
 			"view/item/context": [
