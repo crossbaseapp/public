@@ -5,6 +5,18 @@ All notable user-facing changes to Crossbase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.0 - 2026-12-24
+
+### Added
+
+- **Connection Editor: Environment variable substitution**: Added `${env:VAR}` placeholder support for text, file, and textarea connection fields, resolved fresh on connect and `Test Connection` from system environment variables, `.env.local`, and `.env` without modifying Git-shared workspace settings.
+- **Connection Explorer: Server-Level Objects**: Added server-level object folders alongside `Databases` with icons, metadata tooltips, and `Copy Name` support—`Roles` for PostgreSQL, `Users` for MySQL, `Users` and `Roles` for MariaDB and ClickHouse, and `Logins`, `Roles`, and `Triggers` for SQL Server (hidden on Azure SQL Database).
+- **SQL Code Completion**: Added context-aware SQL autocompletion for **MySQL**, **MariaDB**, **PostgreSQL**, **ClickHouse**, and **SQLite** with dialect keywords, database objects (databases, schemas, tables, views, columns, and routines), table aliases, CTEs, and automatic identifier quoting based on the active connection and context, plus `Crossbase: Refresh Completion Cache` to update cached metadata.
+
+### Fixed
+
+- **Default Storage Scope for Root Connections and Groups**: Fixed `Save To` defaulting to `Local` instead of `Workspace` when creating new connections or connection groups at the root (`/`) in single-folder and multi-root workspaces (`User (Global)` continues to be used when no workspace is open).
+
 ## 0.2.0 - 2026-12-23
 
 ### Added

@@ -2,8 +2,8 @@
 	"name": "crossbase",
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
-	"description": "One client for all your data sources in VS Code. Browse schemas, run SQL, edit data, and build charts for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse.",
-	"version": "0.2.0",
+	"description": "Database & SQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite & ClickHouse. Browse schemas, run queries with SQL autocomplete, edit tables, and build charts.",
+	"version": "0.3.0",
 	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
@@ -14,7 +14,10 @@
 	"pricing": "Free",
 	"type": "module",
 	"homepage": "https://crossbase.app",
-	"repository": "https://github.com/crossbaseapp/public",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/crossbaseapp/public.git"
+	},
 	"bugs": "https://github.com/crossbaseapp/public/issues",
 	"qna": "https://github.com/crossbaseapp/public/issues",
 	"engines": {
@@ -23,22 +26,29 @@
 	"categories": [
 		"Data Science",
 		"Visualization",
-		"Other"
+		"Programming Languages"
 	],
 	"keywords": [
 		"database",
+		"database client",
 		"sql",
+		"sql client",
+		"sql editor",
 		"postgresql",
 		"postgres",
 		"mysql",
 		"mariadb",
 		"mssql",
 		"sql server",
+		"azure sql",
 		"sqlite",
 		"clickhouse",
-		"client",
+		"db",
 		"query",
-		"chart",
+		"schema",
+		"autocomplete",
+		"intellisense",
+		"charts",
 		"visualization",
 		"data viewer",
 		"table editor"
@@ -155,6 +165,11 @@
 				"icon": "$(debug-stop)",
 				"category": "Crossbase",
 				"enablement": "!crossbase.isQueryCanceling"
+			},
+			{
+				"command": "crossbase.editor.refreshCompletionCache",
+				"title": "%Refresh Completion Cache%",
+				"category": "Crossbase"
 			}
 		],
 		"keybindings": [
@@ -365,6 +380,10 @@
 				{
 					"command": "crossbase.editor.cancel",
 					"when": "editorLangId == sql && crossbase.isQueryRunning && !crossbase.isQueryCanceling"
+				},
+				{
+					"command": "crossbase.editor.refreshCompletionCache",
+					"when": "editorLangId == sql"
 				}
 			],
 			"editor/title": [
