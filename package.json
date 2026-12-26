@@ -3,7 +3,7 @@
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
 	"description": "Database & SQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite & ClickHouse. Browse schemas, run queries with SQL autocomplete, edit tables, and build charts.",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
@@ -104,6 +104,12 @@
 			{
 				"command": "crossbase.connections.copyName",
 				"title": "%Copy Name%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.viewDetails",
+				"title": "%View Details%",
+				"icon": "$(open-preview)",
 				"category": "Crossbase"
 			},
 			{
@@ -274,6 +280,11 @@
 					"group": "inline@3"
 				},
 				{
+					"command": "crossbase.connections.viewDetails",
+					"when": "view == crossbase.connections && viewItem =~ /(^|:)details$/",
+					"group": "inline@1"
+				},
+				{
 					"command": "crossbase.connections.refresh",
 					"when": "view == crossbase.connections && viewItem != group",
 					"group": "inline@2"
@@ -309,13 +320,18 @@
 					"group": "1_modification@4"
 				},
 				{
+					"command": "crossbase.connections.viewDetails",
+					"when": "view == crossbase.connections && viewItem =~ /(^|:)details$/",
+					"group": "0_details@1"
+				},
+				{
 					"command": "crossbase.connections.selectTop100",
-					"when": "view == crossbase.connections && viewItem =~ /^object:(table|view|materializedView|dictionary)$/",
+					"when": "view == crossbase.connections && viewItem =~ /^object:(table|view|materializedView|dictionary)(:details)?$/",
 					"group": "0_query@1"
 				},
 				{
 					"command": "crossbase.connections.newQuery",
-					"when": "view == crossbase.connections && viewItem =~ /^(connection:sql|object:(database|schema|table|view|materializedView|dictionary))$/",
+					"when": "view == crossbase.connections && viewItem =~ /^(connection:sql|object:(database|schema|table|view|materializedView|dictionary))(:details)?$/",
 					"group": "0_query@2"
 				},
 				{
@@ -343,6 +359,10 @@
 				},
 				{
 					"command": "crossbase.connections.copyName",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.viewDetails",
 					"when": "false"
 				},
 				{

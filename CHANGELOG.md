@@ -5,6 +5,16 @@ All notable user-facing changes to Crossbase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.4.0 - 2026-12-26
+
+### Added
+
+- **Server Monitoring**: Added built-in monitoring views under the `Monitoring` folder in the Connection Explorer for **MySQL**, **MariaDB**, **PostgreSQL**, **SQL Server**, and **ClickHouse** (`Dashboard`, `Sessions`, `Server Status`, `Variables`, `Top Queries`, and `Replication`), featuring live metric charts, searchable and sortable tables, configurable `Auto-refresh` (pausing automatically in background tabs), and interactive session/query cancellation actions (disabled in `Read-Only` mode).
+
+### Fixed
+
+- **Chart View with Duplicate Column Names**: Fixed the Chart view rendering blank when query results contain duplicate column names (for example, `SELECT t.*, t.col FROM ...` or joins with overlapping column names).
+
 ## 0.3.0 - 2026-12-24
 
 ### Added

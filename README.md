@@ -2,7 +2,7 @@
 
 **Database and SQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse in VS Code.**
 
-Built for developers working across multiple databases. Browse database schemas, run SQL queries with context-aware autocomplete, view and edit tables inline, and build charts without leaving your editor.
+Built for developers working across multiple databases. Browse database schemas, run SQL queries with context-aware autocomplete, view and edit tables inline, build charts, and monitor live server activity without leaving your editor.
 
 ![Crossbase VS Code database and SQL client showing schema explorer, query results, and charts](https://crossbase.app/og-image.png)
 
@@ -37,6 +37,12 @@ Supports encrypted SSL/TLS connections and cloud-hosted databases such as AWS RD
 - **One-Click Visualization**: Switch any query result between `Table` and `Chart` modes without exporting.
 - **Flexible Configuration**: Supports 10 chart types (Bar, Line, Area, Pie, Scatter, Heatmap, and more) with auto-selected axes, `X`/`Y`/`Dimension` column toggles, saved chart configurations, and `General` and `Advanced` settings that adapt to your VS Code theme.
 
+### Server Monitoring & Live Dashboards
+
+- **Built-in Monitoring Views**: Inspect `Dashboard`, `Sessions`, `Server Status`, `Variables`, `Top Queries`, and `Replication` directly from the `Monitoring` folder in the **Connection Explorer** for **MySQL**, **MariaDB**, **PostgreSQL**, **SQL Server**, and **ClickHouse**.
+- **Live Metrics & Auto-Refresh**: Track real-time activity with rolling metric charts and searchable, sortable tables. Refresh manually or set an `Auto-refresh` interval (`1s`–`1m`) that pauses automatically in background tabs.
+- **Safe Session Management**: Cancel running queries or terminate active sessions directly from the `Sessions` view with confirmation prompts and automatic protection in **Read-Only Mode**.
+
 ### Instant Connection Setup & Auto-Discovery
 
 - **Connection Discovery**: Run `Discover Connections` to statically scan your workspace for `.env` files, Docker Compose manifests, project configs (ASP.NET Core, Spring Boot, Prisma, Sequelize, Rails, Django, Supabase), and local SQLite files.
@@ -67,7 +73,14 @@ Supports encrypted SSL/TLS connections and cloud-hosted databases such as AWS RD
 
 ## Environment Support
 
-Crossbase is officially tested in standard desktop VS Code and is also published on Open VSX for VS Code-compatible editors. Official support for WSL, Dev Containers, Remote SSH, and VS Code forks is on the roadmap.
+Crossbase officially supports desktop VS Code as well as the following VS Code forks:
+
+- **Antigravity**
+- **Grok Build (Cursor)**
+- **Devin Desktop (Windsurf)**
+- **Kiro**
+
+Crossbase is also published on [Open VSX](https://open-vsx.org/extension/crossbase/crossbase) for other VS Code-compatible editors. Official support for WSL, Dev Containers, and Remote SSH is on the roadmap.
 
 ## Pricing & Licensing
 
