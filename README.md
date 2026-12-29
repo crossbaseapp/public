@@ -1,10 +1,10 @@
 # Crossbase
 
-**Database and SQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, and ClickHouse in VS Code.**
+**Database, SQL, NoSQL, and cache client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, and Redis in VS Code.**
 
-Built for developers working across multiple databases. Browse database schemas, run SQL queries with context-aware autocomplete, view and edit tables inline, build charts, and monitor live server activity without leaving your editor.
+Built for developers working across relational databases, analytics engines, and caches. Browse schemas and Redis keys, run SQL queries and Redis commands with context-aware autocomplete, view and edit data inline, build charts, and monitor live server activity without leaving your editor.
 
-![Crossbase VS Code database and SQL client showing schema explorer, query results, and charts](https://crossbase.app/og-image.png)
+![Crossbase VS Code database, SQL, and Redis client showing connection explorer, query results, and charts](https://crossbase.app/og-image.png)
 
 ## Supported Data Sources
 
@@ -16,15 +16,16 @@ Built for developers working across multiple databases. Browse database schemas,
 | SQL Server (MSSQL) | `2017–2025 & Azure SQL Database` |
 | SQLite | `3.x` |
 | ClickHouse | `24.8+ & Cloud` |
+| Redis | `6.x–8.x (Standalone, Sentinel, Cluster)` |
 
-Supports encrypted SSL/TLS connections and cloud-hosted databases such as AWS RDS, Azure SQL, ClickHouse Cloud, and more. Available SSL/TLS options vary by data source.
+Supports encrypted SSL/TLS connections and cloud-hosted services such as AWS RDS, Azure SQL, ClickHouse Cloud, Redis Cloud, and more. Available SSL/TLS options vary by data source.
 
 ## Features
 
-### SQL Editor, Execution & Autocomplete
+### SQL & Redis Editor, Execution & Autocomplete
 
-- **Context-Aware SQL Autocomplete (IntelliSense)**: Dialect-aware code completion for MySQL, MariaDB, PostgreSQL, ClickHouse, and SQLite covering keywords, databases, schemas, tables, views, columns, routines, table aliases, CTEs, and automatic identifier quoting. Use `Crossbase: Refresh Completion Cache` to update cached metadata anytime.
-- **Persistent SQL Context**: Bind any `.sql` file to a connection and database (and schema, where supported) with context persisted across VS Code restarts.
+- **Context-Aware Autocomplete (IntelliSense)**: Dialect-aware code completion for MySQL, MariaDB, PostgreSQL, SQL Server, ClickHouse, and SQLite (keywords, databases, schemas, tables, views, columns, routines, table aliases, CTEs, and automatic identifier quoting), plus Redis command and key completion. Use `Crossbase: Refresh Completion Cache` to update cached metadata anytime.
+- **Persistent Editor Context**: Bind any `.sql` or `.redis` file (with syntax highlighting for Redis) to a connection and database (and schema, where supported) with context persisted across VS Code restarts.
 - **Fast Execution & Cancellation**: Run queries with `Cmd+Enter` (`Ctrl+Enter` on Windows/Linux), track elapsed time in the status bar, and cancel long-running queries anytime. Results open in the **Crossbase panel** without stealing editor focus, with `RESULT` tabs and a `Messages` tab for execution statuses and timing.
 
 ### Visual Data Grid & Inline Table Editor
@@ -39,25 +40,26 @@ Supports encrypted SSL/TLS connections and cloud-hosted databases such as AWS RD
 
 ### Server Monitoring & Live Dashboards
 
-- **Built-in Monitoring Views**: Inspect `Dashboard`, `Sessions`, `Server Status`, `Variables`, `Top Queries`, and `Replication` directly from the `Monitoring` folder in the **Connection Explorer** for **MySQL**, **MariaDB**, **PostgreSQL**, **SQL Server**, and **ClickHouse**.
+- **Built-in Monitoring Views**: Inspect `Dashboard`, `Sessions`, `Server Status`, `Variables`, `Top Queries`, and `Replication` directly from the `Monitoring` folder in the **Connection Explorer** for **MySQL**, **MariaDB**, **PostgreSQL**, **SQL Server**, **ClickHouse**, and **Redis**.
 - **Live Metrics & Auto-Refresh**: Track real-time activity with rolling metric charts and searchable, sortable tables. Refresh manually or set an `Auto-refresh` interval (`1s`–`1m`) that pauses automatically in background tabs.
 - **Safe Session Management**: Cancel running queries or terminate active sessions directly from the `Sessions` view with confirmation prompts and automatic protection in **Read-Only Mode**.
 
 ### Instant Connection Setup & Auto-Discovery
 
 - **Connection Discovery**: Run `Discover Connections` to statically scan your workspace for `.env` files, Docker Compose manifests, project configs (ASP.NET Core, Spring Boot, Prisma, Sequelize, Rails, Django, Supabase), and local SQLite files.
-- **Import Connection String**: Paste a URI or key-value string (`postgres://`, `mysql://`, `mariadb://`, `mssql://`, `jdbc:`, ADO.NET, libpq, `sqlite://`, `file:`, `clickhouse://`, `http(s)://`) in the **Connection Editor** to auto-detect the database and prefill fields.
+- **Import Connection String**: Paste a URI or key-value string (`postgres://`, `mysql://`, `mariadb://`, `mssql://`, `jdbc:`, ADO.NET, libpq, `sqlite://`, `file:`, `clickhouse://`, `http(s)://`, `redis://`, `rediss://`) in the **Connection Editor** to auto-detect the data source and prefill fields.
 - **Environment Variable Substitution**: Use `${env:VAR}` placeholders in text, file, and textarea connection fields, resolved fresh from system environment variables, `.env.local`, and `.env` on connect and `Test Connection`.
 - **Safe Verification**: Test connectivity with `Test Connection` before saving; secrets are never logged or persisted until you click `Save`.
 
-### Database Explorer, Server Objects & Connection Colors
+### Connection Explorer, Filtering & Connection Colors
 
-- **Schema & Object Browser**: Organize connections in nested folders with drag-and-drop ordering. Browse databases, schemas, tables, views, routines, and server-level objects such as roles, users, logins, and triggers where supported.
+- **Schema, Object & Key Browser**: Organize connections in nested folders with drag-and-drop ordering. Browse databases, schemas, tables, views, routines, server-level objects (roles, users, logins, and triggers where supported), and Redis databases and key namespaces.
+- **Lazy Loading & Object Filtering**: Load objects incrementally as you browse so data sources with many objects stay fast and responsive, and filter directly in the **Connection Explorer** to find objects quickly.
 - **Connection Colors**: Assign colors to folders or individual connections; colors cascade across the **Connection Explorer** tree, the VS Code status bar item (icon and text), and the **Crossbase panel** top border.
 
 ### Production-Safe Read-Only Mode
 
-- **Three Layered Safeguards**: Enable **Read-Only Mode** for pre-flight SQL checks that block write queries before execution, disabled inline grid editing in the **Crossbase panel**, and server-side read-only session enforcement where supported.
+- **Three Layered Safeguards**: Enable **Read-Only Mode** for pre-flight query and command checks that block write operations before execution, disabled inline grid editing in the **Crossbase panel**, and server-side read-only session enforcement where supported.
 
 ### Team-Friendly Storage & Local-First Privacy
 
@@ -69,7 +71,7 @@ Supports encrypted SSL/TLS connections and cloud-hosted databases such as AWS RD
 1. Install **Crossbase** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=crossbase.crossbase) or [Open VSX Registry](https://open-vsx.org/extension/crossbase/crossbase).
 2. Open the **Crossbase** icon in the VS Code Activity Bar.
 3. Click `+` to create a connection, run `Discover Connections`, or use `Import Connection String` in the **Connection Editor**, then verify with `Test Connection`.
-4. Open a `.sql` file, select your connection and database, and press `Cmd+Enter` (`Ctrl+Enter` on Windows/Linux) to run a query.
+4. Open a `.sql` or `.redis` file, select your connection and database, and press `Cmd+Enter` (`Ctrl+Enter` on Windows/Linux) to run a query or command.
 
 ## Environment Support
 

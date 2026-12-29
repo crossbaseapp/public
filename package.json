@@ -2,8 +2,8 @@
 	"name": "crossbase",
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
-	"description": "Database & SQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite & ClickHouse. Browse schemas, run queries with SQL autocomplete, edit tables, and build charts.",
-	"version": "0.4.0",
+	"description": "Database, SQL & NoSQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, ClickHouse & Redis. Browse schemas & keys, run queries with autocomplete, edit data, monitor & chart.",
+	"version": "0.5.0",
 	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
@@ -43,9 +43,17 @@
 		"azure sql",
 		"sqlite",
 		"clickhouse",
+		"redis",
+		"redis client",
+		"valkey",
+		"nosql",
+		"cache",
+		"key-value",
 		"db",
 		"query",
 		"schema",
+		"database explorer",
+		"monitoring",
 		"autocomplete",
 		"intellisense",
 		"charts",
@@ -61,11 +69,31 @@
 	},
 	"activationEvents": [
 		"onLanguage:sql",
+		"onLanguage:redis",
 		"onView:crossbase"
 	],
 	"l10n": "./res/strings/l10n",
 	"main": "./extension.js",
 	"contributes": {
+		"languages": [
+			{
+				"id": "redis",
+				"aliases": [
+					"Redis"
+				],
+				"extensions": [
+					".redis"
+				],
+				"configuration": "./res/languages/redis.configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "redis",
+				"scopeName": "source.redis",
+				"path": "./res/languages/redis.tmLanguage.json"
+			}
+		],
 		"commands": [
 			{
 				"command": "crossbase.connections.new",
@@ -92,8 +120,8 @@
 				"category": "Crossbase"
 			},
 			{
-				"command": "crossbase.connections.selectTop100",
-				"title": "%Select Top 100%",
+				"command": "crossbase.connections.viewData",
+				"title": "%View Data%",
 				"category": "Crossbase"
 			},
 			{
@@ -116,6 +144,17 @@
 				"command": "crossbase.connections.refresh",
 				"title": "%Refresh%",
 				"icon": "$(refresh)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.loadMore",
+				"title": "%Load More%",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.filter",
+				"title": "%Filter%",
+				"icon": "$(filter)",
 				"category": "Crossbase"
 			},
 			{
@@ -183,7 +222,7 @@
 				"command": "crossbase.editor.run",
 				"key": "ctrl+enter",
 				"mac": "cmd+enter",
-				"when": "editorTextFocus && editorLangId == sql"
+				"when": "editorTextFocus && (editorLangId == sql || editorLangId == redis)"
 			},
 			{
 				"command": "crossbase.editor.runCurrent",
@@ -192,7 +231,7 @@
 				},
 				"key": "shift+ctrl+enter",
 				"mac": "shift+cmd+enter",
-				"when": "editorTextFocus && editorLangId == sql"
+				"when": "editorTextFocus && (editorLangId == sql || editorLangId == redis)"
 			}
 		],
 		"views": {
@@ -280,13 +319,23 @@
 					"group": "inline@3"
 				},
 				{
+					"command": "crossbase.connections.filter",
+					"when": "view == crossbase.connections && viewItem =~ /(^|:)filterable(:|$)/",
+					"group": "inline@1"
+				},
+				{
+					"command": "crossbase.connections.filter",
+					"when": "view == crossbase.connections && viewItem =~ /(^|:)filterable(:|$)/",
+					"group": "0_filter@1"
+				},
+				{
 					"command": "crossbase.connections.viewDetails",
 					"when": "view == crossbase.connections && viewItem =~ /(^|:)details$/",
 					"group": "inline@1"
 				},
 				{
 					"command": "crossbase.connections.refresh",
-					"when": "view == crossbase.connections && viewItem != group",
+					"when": "view == crossbase.connections && viewItem != group && viewItem != loadMore && viewItem != filter && viewItem != empty && viewItem != object:keyNamespace && viewItem != object:key",
 					"group": "inline@2"
 				},
 				{
@@ -325,13 +374,13 @@
 					"group": "0_details@1"
 				},
 				{
-					"command": "crossbase.connections.selectTop100",
-					"when": "view == crossbase.connections && viewItem =~ /^object:(table|view|materializedView|dictionary)(:details)?$/",
+					"command": "crossbase.connections.viewData",
+					"when": "view == crossbase.connections && viewItem =~ /^object:(table|view|materializedView|dictionary|key)(:details)?$/",
 					"group": "0_query@1"
 				},
 				{
 					"command": "crossbase.connections.newQuery",
-					"when": "view == crossbase.connections && viewItem =~ /^(connection:sql|object:(database|schema|table|view|materializedView|dictionary))(:details)?$/",
+					"when": "view == crossbase.connections && viewItem =~ /^(connection:(sql|redis)|object:(database|keyDatabase|schema|table|view|materializedView|dictionary|keyNamespace|key))(:details)?$/",
 					"group": "0_query@2"
 				},
 				{
@@ -350,7 +399,7 @@
 					"when": "false"
 				},
 				{
-					"command": "crossbase.connections.selectTop100",
+					"command": "crossbase.connections.viewData",
 					"when": "false"
 				},
 				{
@@ -370,6 +419,14 @@
 					"when": "false"
 				},
 				{
+					"command": "crossbase.connections.loadMore",
+					"when": "false"
+				},
+				{
+					"command": "crossbase.connections.filter",
+					"when": "false"
+				},
+				{
 					"command": "crossbase.groups.edit",
 					"when": "false"
 				},
@@ -383,38 +440,38 @@
 				},
 				{
 					"command": "crossbase.editor.connect",
-					"when": "editorLangId == sql"
+					"when": "editorLangId == sql || editorLangId == redis"
 				},
 				{
 					"command": "crossbase.editor.disconnect",
-					"when": "editorLangId == sql"
+					"when": "editorLangId == sql || editorLangId == redis"
 				},
 				{
 					"command": "crossbase.editor.run",
-					"when": "editorLangId == sql"
+					"when": "editorLangId == sql || editorLangId == redis"
 				},
 				{
 					"command": "crossbase.editor.runCurrent",
-					"when": "editorLangId == sql"
+					"when": "editorLangId == sql || editorLangId == redis"
 				},
 				{
 					"command": "crossbase.editor.cancel",
-					"when": "editorLangId == sql && crossbase.isQueryRunning && !crossbase.isQueryCanceling"
+					"when": "(editorLangId == sql || editorLangId == redis) && crossbase.isQueryRunning && !crossbase.isQueryCanceling"
 				},
 				{
 					"command": "crossbase.editor.refreshCompletionCache",
-					"when": "editorLangId == sql"
+					"when": "editorLangId == sql || editorLangId == redis"
 				}
 			],
 			"editor/title": [
 				{
 					"command": "crossbase.editor.run",
-					"when": "resourceLangId == sql && !crossbase.isQueryRunning",
+					"when": "(resourceLangId == sql || resourceLangId == redis) && !crossbase.isQueryRunning",
 					"group": "navigation"
 				},
 				{
 					"command": "crossbase.editor.cancel",
-					"when": "resourceLangId == sql && crossbase.isQueryRunning",
+					"when": "(resourceLangId == sql || resourceLangId == redis) && crossbase.isQueryRunning",
 					"group": "navigation"
 				}
 			]

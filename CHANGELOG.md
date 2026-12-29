@@ -5,6 +5,18 @@ All notable user-facing changes to Crossbase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.0 - 2026-12-29
+
+### Added
+
+- **Redis Support**: Added built-in support for **Redis** connections.
+- **Connection Explorer: Lazy Loading**: Load objects incrementally as you browse so data sources with a large number of objects stay fast and responsive.
+- **Connection Explorer: Object Filtering**: Added filtering in the Connection Explorer to quickly find objects.
+
+### Fixed
+
+- **View Data Results**: Fixed an issue where the `Result` view was not always displayed when using `View Data`.
+
 ## 0.4.0 - 2026-12-26
 
 ### Added
