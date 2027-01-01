@@ -93,6 +93,16 @@ During Preview, Crossbase is completely free with no restrictions. Under the Fre
 
 A commercial license is required for organizations exceeding either threshold. See the [License](https://crossbase.app/eula) for full terms.
 
+## Telemetry
+
+Crossbase collects anonymous usage and error telemetry to help improve reliability and guide feature development.
+
+- **What is collected**: High-level feature usage, data source types, counts, durations, safe error codes, and basic environment metadata (extension version, editor version, OS, and anonymous VS Code machine/session IDs).
+- **What is never collected**: SQL or Redis queries, database/schema/table/column/key names, hostnames, ports, connection strings, credentials, file paths, query result values, or raw driver error messages.
+- **How to disable or inspect**: Crossbase strictly respects VS Code's global `telemetry.telemetryLevel` setting (`all`, `error`, `crash`, `off`). Set `telemetry.telemetryLevel` to `off` in VS Code Settings to disable telemetry completely. You can also inspect events sent by Crossbase in VS Code's `Telemetry` output channel.
+
+See the [Privacy Policy](https://crossbase.app/privacy) for full details.
+
 ## Links
 
 - [Website](https://crossbase.app)
@@ -100,3 +110,4 @@ A commercial license is required for organizations exceeding either threshold. S
 - [Open VSX Registry](https://open-vsx.org/extension/crossbase/crossbase)
 - [Report an Issue / Feedback](https://github.com/crossbaseapp/public/issues)
 - [License](https://crossbase.app/eula)
+- [Privacy Policy](https://crossbase.app/privacy)

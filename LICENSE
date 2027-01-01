@@ -1,7 +1,7 @@
 # Crossbase End-User License Agreement (EULA)
 
-Copyright (c) 2026 Crossbase. All rights reserved.
-Last Updated: December 22, 2026
+Copyright (c) 2027 Crossbase. All rights reserved.
+Last Updated: January 1, 2027
 
 This End-User License Agreement ("Agreement") governs your use of the Crossbase software ("Crossbase"). Crossbase is proprietary and protected by copyright and other intellectual property laws. By downloading, installing, copying, or otherwise using Crossbase, you accept and agree to be bound by the terms of this Agreement. If you do not agree to these terms, you may not download, install, copy, or use Crossbase.
 
@@ -52,7 +52,7 @@ If you voluntarily submit feedback, suggestions, ideas, or bug reports regarding
 
 ## 6. Privacy & Telemetry
 
-Crossbase runs locally on your machine and does not collect or transmit telemetry, queries, or connection data to Crossbase servers. For more information, see https://crossbase.app/privacy.
+Crossbase runs locally on your machine and never collects or transmits your queries, results, connection strings, or credentials to Crossbase servers. Crossbase collects anonymous usage and error telemetry to improve reliability and guide feature development, and strictly respects VS Code's `telemetry.telemetryLevel` setting (set it to `off` to disable telemetry completely). For full details, see https://crossbase.app/privacy.
 
 ## 7. Updates, Modifications, and Discontinuance
 

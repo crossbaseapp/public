@@ -5,6 +5,18 @@ All notable user-facing changes to Crossbase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.6.0 - 2027-01-01
+
+### Added
+
+- **Value Inspector: Formats & Toolbar**: Added a format selector (`Text`, `JSON`, `XML`, `HTML`, `YAML`, `SQL`) with automatic detection, syntax highlighting, and toolbar actions (`Format`, `Minify`, `Word Wrap`, `Find`, `Copy`) in the Data Viewer **Value Inspector**.
+- **SQL Formatter**: Added built-in SQL formatting for VS Code (`Format Document`, `Format Selection`, `Format on Save`, and `editor.defaultFormatter`) with automatic dialect detection from the active **Document Connection Binding** (**MySQL**, **MariaDB**, **PostgreSQL**, **SQL Server**, **SQLite**, and **ClickHouse**), native VS Code indentation (`tabSize` / `insertSpaces`), and configurable style settings under `crossbase.sql.format.*`.
+- **Telemetry**: Added anonymous usage and error telemetry that strictly respects VS Code's global `telemetry.telemetryLevel` setting (`all`, `error`, `crash`, `off`), runs only in production builds, and never collects queries, object or key names, hostnames, credentials, file paths, or table data.
+
+### Fixed
+
+- **Data Viewer: Uniform Row Height**: Fixed multiline text values expanding row heights in the Data Viewer table; all rows now maintain a uniform single-line height while browsing and inline editing without altering the underlying values.
+
 ## 0.5.0 - 2026-12-29
 
 ### Added

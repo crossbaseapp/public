@@ -3,7 +3,7 @@
 	"publisher": "crossbase",
 	"displayName": "Crossbase",
 	"description": "Database, SQL & NoSQL client for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, ClickHouse & Redis. Browse schemas & keys, run queries with autocomplete, edit data, monitor & chart.",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"preview": true,
 	"icon": "res/icon.png",
 	"galleryBanner": {
@@ -142,6 +142,12 @@
 			},
 			{
 				"command": "crossbase.connections.refresh",
+				"title": "%Refresh%",
+				"icon": "$(refresh)",
+				"category": "Crossbase"
+			},
+			{
+				"command": "crossbase.connections.refreshAll",
 				"title": "%Refresh%",
 				"icon": "$(refresh)",
 				"category": "Crossbase"
@@ -292,7 +298,7 @@
 					"group": "navigation@3"
 				},
 				{
-					"command": "crossbase.connections.refresh",
+					"command": "crossbase.connections.refreshAll",
 					"when": "view == crossbase.connections",
 					"group": "navigation@4"
 				}
@@ -419,6 +425,10 @@
 					"when": "false"
 				},
 				{
+					"command": "crossbase.connections.refreshAll",
+					"when": "false"
+				},
+				{
 					"command": "crossbase.connections.loadMore",
 					"when": "false"
 				},
@@ -476,148 +486,263 @@
 				}
 			]
 		},
-		"configuration": {
-			"title": "Crossbase",
-			"properties": {
-				"crossbase.groups": {
-					"type": "array",
-					"scope": "resource",
-					"default": [],
-					"description": "List of group definitions.",
-					"items": {
-						"type": "object",
-						"required": [
-							"path"
+		"configuration": [
+			{
+				"title": "SQL Formatting",
+				"order": 1,
+				"properties": {
+					"crossbase.sql.format.defaultDialect": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"sql",
+							"mysql",
+							"mariadb",
+							"postgresql",
+							"transactsql",
+							"sqlite",
+							"clickhouse"
 						],
-						"properties": {
-							"path": {
-								"type": "string",
-								"description": "Group path (e.g. /dev/feature1)."
-							},
-							"color": {
-								"type": "string",
-								"enum": [
-									"",
-									"red",
-									"orange",
-									"yellow",
-									"green",
-									"blue",
-									"purple"
-								],
-								"enumDescriptions": [
-									"Default monochrome folder color.",
-									"Red",
-									"Orange",
-									"Yellow",
-									"Green",
-									"Blue",
-									"Purple"
-								],
-								"default": "",
-								"description": "Group folder color (or empty for default)."
-							},
-							"sort": {
-								"type": "array",
-								"description": "Sort keys / path defining group order.",
-								"items": {
-									"type": "string"
-								},
-								"default": []
-							}
-						}
+						"default": "sql",
+						"description": "Default SQL dialect used when a document has no active connection binding or its provider has no mapped SQL dialect."
+					},
+					"crossbase.sql.format.keywordCase": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"upper",
+							"lower",
+							"preserve"
+						],
+						"default": "upper",
+						"description": "Casing style applied to SQL keywords."
+					},
+					"crossbase.sql.format.dataTypeCase": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"upper",
+							"lower",
+							"preserve"
+						],
+						"default": "preserve",
+						"description": "Casing style applied to SQL data types."
+					},
+					"crossbase.sql.format.functionCase": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"upper",
+							"lower",
+							"preserve"
+						],
+						"default": "preserve",
+						"description": "Casing style applied to SQL function names."
+					},
+					"crossbase.sql.format.identifierCase": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"upper",
+							"lower",
+							"preserve"
+						],
+						"default": "preserve",
+						"description": "Casing style applied to SQL identifiers."
+					},
+					"crossbase.sql.format.indentStyle": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"standard",
+							"tabularLeft",
+							"tabularRight"
+						],
+						"default": "standard",
+						"description": "Indentation layout style for SQL clauses."
+					},
+					"crossbase.sql.format.logicalOperatorNewline": {
+						"type": "string",
+						"scope": "resource",
+						"enum": [
+							"before",
+							"after"
+						],
+						"default": "before",
+						"description": "Placement of line breaks relative to AND/OR logical operators."
+					},
+					"crossbase.sql.format.expressionWidth": {
+						"type": "integer",
+						"scope": "resource",
+						"minimum": 1,
+						"default": 50,
+						"description": "Maximum character width of parenthesized expressions before wrapping."
+					},
+					"crossbase.sql.format.linesBetweenQueries": {
+						"type": "integer",
+						"scope": "resource",
+						"minimum": 0,
+						"default": 1,
+						"description": "Number of blank lines inserted between SQL statements."
+					},
+					"crossbase.sql.format.denseOperators": {
+						"type": "boolean",
+						"scope": "resource",
+						"default": false,
+						"description": "Omit spaces around comparison and arithmetic operators."
+					},
+					"crossbase.sql.format.newlineBeforeSemicolon": {
+						"type": "boolean",
+						"scope": "resource",
+						"default": false,
+						"description": "Place statement-terminating semicolons on a new line."
 					}
-				},
-				"crossbase.connections": {
-					"type": "array",
-					"scope": "resource",
-					"default": [],
-					"description": "List of connections.",
-					"items": {
-						"type": "object",
-						"required": [
-							"id",
-							"name",
-							"provider",
-							"options"
-						],
-						"properties": {
-							"id": {
-								"type": "string",
-								"description": "Unique connection identifier (UUID)."
-							},
-							"name": {
-								"type": "string",
-								"description": "Connection display name."
-							},
-							"group": {
-								"type": "string",
-								"description": "Group path (e.g. /dev/feature1)."
-							},
-							"color": {
-								"type": "string",
-								"enum": [
-									"",
-									"red",
-									"orange",
-									"yellow",
-									"green",
-									"blue",
-									"purple"
-								],
-								"enumDescriptions": [
-									"Inherit from parent group (or default).",
-									"Red",
-									"Orange",
-									"Yellow",
-									"Green",
-									"Blue",
-									"Purple"
-								],
-								"default": "",
-								"description": "Connection color (or empty to inherit from parent group)."
-							},
-							"mode": {
-								"type": "string",
-								"enum": [
-									"readWrite",
-									"readOnly"
-								],
-								"enumDescriptions": [
-									"Allow read and write statements and Data Viewer edits (default).",
-									"Restrict connection to read-only queries and disable Data Viewer edits."
-								],
-								"default": "readWrite",
-								"description": "Connection execution mode (readWrite or readOnly)."
-							},
-							"provider": {
-								"type": "string",
-								"description": "Provider identifier (e.g. mysql, postgres)."
-							},
-							"flavor": {
-								"type": "string",
-								"description": "Optional provider flavor identifier."
-							},
-							"saveSecrets": {
-								"type": "object",
-								"description": "Per-field secret storage mode (secretStorage or session).",
-								"additionalProperties": {
+				}
+			},
+			{
+				"title": "Storage",
+				"order": 99,
+				"properties": {
+					"crossbase.groups": {
+						"type": "array",
+						"scope": "resource",
+						"default": [],
+						"description": "List of group definitions.",
+						"items": {
+							"type": "object",
+							"required": [
+								"path"
+							],
+							"properties": {
+								"path": {
+									"type": "string",
+									"description": "Group path (e.g. /dev/feature1)."
+								},
+								"color": {
 									"type": "string",
 									"enum": [
-										"secretStorage",
-										"session"
-									]
+										"",
+										"red",
+										"orange",
+										"yellow",
+										"green",
+										"blue",
+										"purple"
+									],
+									"enumDescriptions": [
+										"Default monochrome folder color.",
+										"Red",
+										"Orange",
+										"Yellow",
+										"Green",
+										"Blue",
+										"Purple"
+									],
+									"default": "",
+									"description": "Group folder color (or empty for default)."
+								},
+								"sort": {
+									"type": "array",
+									"description": "Sort keys / path defining group order.",
+									"items": {
+										"type": "string"
+									},
+									"default": []
 								}
-							},
-							"options": {
-								"type": "object",
-								"description": "Provider-specific connection options.",
-								"additionalProperties": true
+							}
+						}
+					},
+					"crossbase.connections": {
+						"type": "array",
+						"scope": "resource",
+						"default": [],
+						"description": "List of connections.",
+						"items": {
+							"type": "object",
+							"required": [
+								"id",
+								"name",
+								"provider",
+								"options"
+							],
+							"properties": {
+								"id": {
+									"type": "string",
+									"description": "Unique connection identifier (UUID)."
+								},
+								"name": {
+									"type": "string",
+									"description": "Connection display name."
+								},
+								"group": {
+									"type": "string",
+									"description": "Group path (e.g. /dev/feature1)."
+								},
+								"color": {
+									"type": "string",
+									"enum": [
+										"",
+										"red",
+										"orange",
+										"yellow",
+										"green",
+										"blue",
+										"purple"
+									],
+									"enumDescriptions": [
+										"Inherit from parent group (or default).",
+										"Red",
+										"Orange",
+										"Yellow",
+										"Green",
+										"Blue",
+										"Purple"
+									],
+									"default": "",
+									"description": "Connection color (or empty to inherit from parent group)."
+								},
+								"mode": {
+									"type": "string",
+									"enum": [
+										"readWrite",
+										"readOnly"
+									],
+									"enumDescriptions": [
+										"Allow read and write statements and Data Viewer edits (default).",
+										"Restrict connection to read-only queries and disable Data Viewer edits."
+									],
+									"default": "readWrite",
+									"description": "Connection execution mode (readWrite or readOnly)."
+								},
+								"provider": {
+									"type": "string",
+									"description": "Provider identifier (e.g. mysql, postgres)."
+								},
+								"flavor": {
+									"type": "string",
+									"description": "Optional provider flavor identifier."
+								},
+								"saveSecrets": {
+									"type": "object",
+									"description": "Per-field secret storage mode (secretStorage or session).",
+									"additionalProperties": {
+										"type": "string",
+										"enum": [
+											"secretStorage",
+											"session"
+										]
+									}
+								},
+								"options": {
+									"type": "object",
+									"description": "Provider-specific connection options.",
+									"additionalProperties": true
+								}
 							}
 						}
 					}
 				}
 			}
-		}
+		]
 	}
 }
